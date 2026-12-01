@@ -1,1 +1,2212 @@
-<p> Hola qué tal</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BTC://WHITEPAPER_LAB — Fundamentos de Bitcoin para Ingeniería Informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-base: #0b121f;
+      --bg-surface: #111927;
+      --bg-elevated: #172133;
+      --bg-terminal: #080d17;
+      --border-subtle: #263248;
+      --border-bright: #374865;
+      --htb-green: #9fef00;
+      --htb-green-light: #c5f467;
+      --htb-green-dim: rgba(159, 239, 0, 0.12);
+      --htb-green-glow: rgba(159, 239, 0, 0.28);
+      --htb-cyan: #2ee7b6;
+      --htb-cyan-dim: rgba(46, 231, 182, 0.12);
+      --htb-amber: #ffaf00;
+      --htb-amber-dim: rgba(255, 175, 0, 0.12);
+      --htb-red: #ff3e3e;
+      --htb-red-dim: rgba(255, 62, 62, 0.14);
+      --htb-purple: #b066ff;
+      --text-primary: #ffffff;
+      --text-secondary: #a4b1cd;
+      --text-muted: #6e7f9f;
+      --font-sans: 'Space Grotesk', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --radius-sm: 4px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(159, 239, 0, 0.07) 0%, transparent 38%),
+        radial-gradient(circle at 85% 25%, rgba(46, 231, 182, 0.06) 0%, transparent 40%),
+        linear-gradient(rgba(38, 50, 72, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(38, 50, 72, 0.25) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border-bright); border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--htb-green); }
+
+    /* Top Progress Bar */
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--htb-green), var(--htb-cyan));
+      box-shadow: 0 0 12px var(--htb-green-glow);
+      z-index: 1000;
+      transition: width 0.1s ease-out;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(11, 18, 31, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-cube {
+      width: 32px;
+      height: 32px;
+      border: 1.5px solid var(--htb-green);
+      border-radius: var(--radius-sm);
+      background: var(--htb-green-dim);
+      display: grid;
+      place-items: center;
+      color: var(--htb-green);
+      box-shadow: 0 0 14px rgba(159, 239, 0, 0.2);
+    }
+
+    .brand span.accent { color: var(--htb-green); }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 0.4rem 0.65rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--htb-green);
+      background: var(--htb-green-dim);
+      border-color: rgba(159, 239, 0, 0.3);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.62rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: var(--htb-green);
+      color: #0b121f;
+      box-shadow: 0 0 18px rgba(159, 239, 0, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--htb-green-light);
+      box-shadow: 0 0 26px rgba(159, 239, 0, 0.45);
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: rgba(17, 25, 39, 0.8);
+      color: var(--text-primary);
+      border-color: var(--border-bright);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--htb-green);
+      color: var(--htb-green);
+      background: var(--htb-green-dim);
+    }
+
+    .btn-sm {
+      padding: 0.42rem 0.8rem;
+      font-size: 0.75rem;
+    }
+
+    .btn-danger {
+      background: var(--htb-red-dim);
+      color: var(--htb-red);
+      border-color: rgba(255, 62, 62, 0.4);
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 62, 62, 0.25);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem 6rem;
+    }
+
+    /* Presentation Deck Controls */
+    .deck-hud {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.5rem;
+      z-index: 850;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(17, 25, 39, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-bright);
+      padding: 0.5rem 0.75rem;
+      border-radius: var(--radius-md);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+    }
+
+    .deck-hud .slide-counter {
+      color: var(--htb-green);
+      padding: 0 0.5rem;
+      min-width: 70px;
+      text-align: center;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      position: relative;
+    }
+
+    .terminal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--htb-green);
+      background: var(--htb-green-dim);
+      border: 1px solid rgba(159, 239, 0, 0.35);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.5rem;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--htb-green);
+      box-shadow: 0 0 8px var(--htb-green);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.55rem);
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      max-width: 920px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 span.highlight {
+      color: var(--htb-green);
+      text-shadow: 0 0 24px rgba(159, 239, 0, 0.25);
+    }
+
+    .hero-subtitle {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      max-width: 780px;
+      margin-bottom: 2rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 3rem;
+    }
+
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .metric-card {
+      background: rgba(17, 25, 39, 0.85);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem 1.25rem;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .metric-card:hover {
+      border-color: var(--htb-green);
+      transform: translateY(-2px);
+    }
+
+    .metric-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 3px;
+      height: 100%;
+      background: var(--htb-green);
+    }
+
+    .metric-label {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .metric-value {
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .metric-sub {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--htb-cyan);
+      margin-top: 0.25rem;
+    }
+
+    /* Module Sections */
+    .module {
+      margin-top: 4rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 2.25rem;
+      position: relative;
+      scroll-margin-top: 5.5rem;
+      transition: border-color 0.25s ease;
+    }
+
+    .module.active-slide {
+      border-color: rgba(159, 239, 0, 0.55);
+      box-shadow: 0 0 36px rgba(159, 239, 0, 0.08);
+    }
+
+    .module-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .module-tag-group {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .module-badge {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #0b121f;
+      background: var(--htb-green);
+      padding: 0.24rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .paper-ref {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--htb-cyan);
+      background: var(--htb-cyan-dim);
+      border: 1px solid rgba(46, 231, 182, 0.28);
+      padding: 0.22rem 0.6rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .cs-bridge-pill {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-bright);
+      padding: 0.24rem 0.65rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .module h2 {
+      font-size: clamp(1.45rem, 2.5vw, 1.95rem);
+      font-weight: 700;
+      margin-bottom: 0.9rem;
+      letter-spacing: -0.01em;
+    }
+
+    .module-lead {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      margin-bottom: 1.5rem;
+      max-width: 900px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.25rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .panel {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.3rem;
+    }
+
+    .panel h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .panel p, .panel li {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .panel ul, .panel ol {
+      padding-left: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .panel li + li {
+      margin-top: 0.4rem;
+    }
+
+    /* CS Mapping Banner */
+    .cs-bridge {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 1rem;
+      background: linear-gradient(90deg, rgba(46, 231, 182, 0.08), rgba(159, 239, 0, 0.08));
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-md);
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .cs-bridge .arrow {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      color: var(--htb-green);
+      font-size: 1.2rem;
+    }
+
+    .cs-bridge-label {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+
+    .cs-bridge-text {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    /* Terminal / Pseudocode Block */
+    .terminal-box {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-top: 1.25rem;
+    }
+
+    .terminal-header {
+      background: #0e1625;
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0.55rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .terminal-dots .d1 { background: var(--htb-red); }
+    .terminal-dots .d2 { background: var(--htb-amber); }
+    .terminal-dots .d3 { background: var(--htb-green); }
+
+    .terminal-body {
+      padding: 1.15rem 1.25rem;
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      line-height: 1.65;
+      color: #d6e2ff;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
+    .kw { color: var(--htb-purple); font-weight: 600; }
+    .fn { color: var(--htb-cyan); }
+    .str { color: var(--htb-green); }
+    .cmt { color: var(--text-muted); font-style: italic; }
+    .num { color: var(--htb-amber); }
+
+    /* Interactive Lab Container */
+    .lab-box {
+      margin-top: 1.5rem;
+      background: var(--bg-terminal);
+      border: 1px solid rgba(159, 239, 0, 0.35);
+      border-radius: var(--radius-md);
+      padding: 1.4rem;
+      box-shadow: inset 0 0 32px rgba(159, 239, 0, 0.03);
+    }
+
+    .lab-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .lab-title {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--htb-green);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Toggle Tabs */
+    .tabs {
+      display: inline-flex;
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.25rem;
+      gap: 0.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .tab-btn {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--htb-green);
+      color: #0b121f;
+      font-weight: 700;
+    }
+
+    /* Linked List Chain Lab */
+    .chain-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      align-items: stretch;
+    }
+
+    .block-card {
+      background: var(--bg-surface);
+      border: 1.5px solid var(--htb-green);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .block-card.invalid {
+      border-color: var(--htb-red);
+      background: rgba(255, 62, 62, 0.06);
+      box-shadow: 0 0 18px rgba(255, 62, 62, 0.15);
+    }
+
+    .block-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .status-pill {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 0.18rem 0.5rem;
+      border-radius: 3px;
+    }
+
+    .status-ok {
+      background: var(--htb-green-dim);
+      color: var(--htb-green);
+      border: 1px solid rgba(159, 239, 0, 0.35);
+    }
+
+    .status-bad {
+      background: var(--htb-red-dim);
+      color: var(--htb-red);
+      border: 1px solid rgba(255, 62, 62, 0.4);
+    }
+
+    .field-label {
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      margin-top: 0.55rem;
+      margin-bottom: 0.2rem;
+      display: block;
+    }
+
+    .hash-readout {
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-subtle);
+      padding: 0.4rem 0.55rem;
+      border-radius: 4px;
+      word-break: break-all;
+      color: var(--htb-cyan);
+      font-size: 0.72rem;
+    }
+
+    .block-card.invalid .hash-readout.own-hash {
+      color: var(--htb-red);
+    }
+
+    input.cyber-input, textarea.cyber-input, select.cyber-input {
+      width: 100%;
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-bright);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      padding: 0.5rem 0.65rem;
+      border-radius: var(--radius-sm);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    input.cyber-input:focus, textarea.cyber-input:focus, select.cyber-input:focus {
+      border-color: var(--htb-green);
+    }
+
+    /* PoW Miner */
+    .miner-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr auto;
+      gap: 0.85rem;
+      align-items: end;
+    }
+
+    .miner-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 0.75rem;
+      margin-top: 1rem;
+    }
+
+    .stat-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.7rem 0.9rem;
+      font-family: var(--font-mono);
+    }
+
+    .stat-box .k { font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; }
+    .stat-box .v { font-size: 1rem; font-weight: 700; color: var(--htb-green); margin-top: 0.15rem; }
+
+    /* Process Steps (Sec 5) */
+    .steps-flow {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    .step-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+      display: flex;
+      gap: 0.85rem;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      font-size: 0.82rem;
+      color: #0b121f;
+      background: var(--htb-cyan);
+      min-width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    /* Merkle Tree Interactive SVG/HTML */
+    .merkle-tree-viz {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      padding: 1rem 0;
+    }
+
+    .merkle-level {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+
+    .merkle-node {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-bright);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      text-align: center;
+      min-width: 120px;
+      transition: all 0.3s ease;
+    }
+
+    .merkle-node.root {
+      border-color: var(--htb-green);
+      background: var(--htb-green-dim);
+      color: var(--htb-green);
+      font-weight: 700;
+    }
+
+    .merkle-node.kept {
+      border-color: var(--htb-cyan);
+      color: var(--htb-cyan);
+    }
+
+    .merkle-node.pruned {
+      opacity: 0.22;
+      border-style: dashed;
+      border-color: var(--text-muted);
+      transform: scale(0.95);
+    }
+
+    .merkle-node.target {
+      border-color: var(--htb-amber);
+      background: var(--htb-amber-dim);
+      color: var(--htb-amber);
+      font-weight: 700;
+    }
+
+    /* Probability Chart */
+    .prob-layout {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .slider-group {
+      margin-bottom: 1rem;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      margin-bottom: 0.35rem;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--htb-green);
+      cursor: pointer;
+    }
+
+    .chart-wrap {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1rem;
+    }
+
+    .bar-chart {
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 170px;
+      padding-top: 1rem;
+      border-bottom: 1px solid var(--border-bright);
+    }
+
+    .bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      position: relative;
+    }
+
+    .bar-fill {
+      width: 100%;
+      min-height: 2px;
+      background: var(--htb-cyan);
+      border-radius: 2px 2px 0 0;
+      transition: height 0.25s ease, background 0.25s ease;
+    }
+
+    .bar-col.selected .bar-fill {
+      background: var(--htb-green);
+      box-shadow: 0 0 10px var(--htb-green-glow);
+    }
+
+    .bar-col.danger .bar-fill {
+      background: var(--htb-red);
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th {
+      background: var(--bg-elevated);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--htb-green);
+    }
+
+    td { color: var(--text-secondary); }
+    td strong { color: var(--text-primary); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Quiz / Flag Check */
+    .quiz-item {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.15rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .quiz-opt {
+      text-align: left;
+      background: var(--bg-terminal);
+      border: 1px solid var(--border-bright);
+      color: var(--text-secondary);
+      padding: 0.65rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .quiz-opt:hover { border-color: var(--htb-green); color: var(--text-primary); }
+    .quiz-opt.correct { border-color: var(--htb-green); background: var(--htb-green-dim); color: var(--htb-green); font-weight: 600; }
+    .quiz-opt.wrong { border-color: var(--htb-red); background: var(--htb-red-dim); color: var(--htb-red); }
+
+    .quiz-feedback {
+      margin-top: 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+    }
+
+    footer a {
+      color: var(--htb-green);
+      text-decoration: none;
+    }
+
+    footer a:hover { text-decoration: underline; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .cs-bridge { grid-template-columns: 1fr; text-align: left; }
+      .cs-bridge .arrow { transform: rotate(90deg); width: fit-content; }
+      .miner-controls { grid-template-columns: 1fr; }
+      .prob-layout { grid-template-columns: 1fr; }
+      .module { padding: 1.4rem; }
+      .deck-hud { left: 1rem; right: 1rem; justify-content: space-between; }
+    }
+  </style>
+</head>
+<body>
+  <div id="scroll-progress"></div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <a href="#top" class="brand">
+        <div class="brand-cube">₿</div>
+        <span>BTC<span class="accent">://</span>WHITEPAPER_LAB</span>
+      </a>
+      <nav class="nav-links" aria-label="Módulos del curso">
+        <a class="nav-link" href="#mod-01">01.Problema</a>
+        <a class="nav-link" href="#mod-02">02.DAG/UTXO</a>
+        <a class="nav-link" href="#mod-03">03.Lista_Hash</a>
+        <a class="nav-link" href="#mod-04">04.PoW</a>
+        <a class="nav-link" href="#mod-05">05.Red_P2P</a>
+        <a class="nav-link" href="#mod-06">06.Incentivos</a>
+        <a class="nav-link" href="#mod-07">07.Merkle</a>
+        <a class="nav-link" href="#mod-08">08.SPV</a>
+        <a class="nav-link" href="#mod-09">09.Privacidad</a>
+        <a class="nav-link" href="#mod-10">10.Poisson</a>
+        <a class="nav-link" href="#mod-11">11.Resumen</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-outline btn-sm" href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer">
+          Whitepaper.pdf ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Presentation Navigator -->
+  <div class="deck-hud" aria-label="Controles de presentación">
+    <button class="btn btn-outline btn-sm" id="prev-slide" title="Módulo anterior (Flecha izquierda)">← Ant</button>
+    <span class="slide-counter" id="slide-counter">00 / 11</span>
+    <button class="btn btn-primary btn-sm" id="next-slide" title="Siguiente módulo (Flecha derecha)">Sig →</button>
+  </div>
+
+  <main class="container" id="top">
+    <!-- HERO SECTION -->
+    <section class="hero slide-section" data-slide="0">
+      <div class="terminal-pill">
+        <span class="pulse-dot"></span>
+        <span>BRIEFING DE ARQUITECTURA // SATOSHI NAKAMOTO (2008) // NIVEL 4º INGENIERÍA INFORMÁTICA</span>
+      </div>
+
+      <h1>
+        Cómo funciona <span class="highlight">Bitcoin</span> desde tus fundamentos de programación.
+      </h1>
+
+      <p class="hero-subtitle">
+        Ya dominas el <strong>hashing criptográfico</strong>, las <strong>firmas asimétricas</strong> (RSA/ECDSA), las <strong>listas enlazadas</strong>, los <strong>árboles binarios</strong> y la probabilidad. Esta presentación traduce el whitepaper original de Bitcoin en estructuras de datos, invariantes algorítmicas y protocolos distribuidos — sin código C++, solo arquitectura pura.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#mod-01" class="btn btn-primary">Iniciar Presentación [Módulo 01 →]</a>
+        <a href="#mod-04" class="btn btn-outline">Probar Minero SHA-256 en vivo</a>
+        <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-outline">Leer PDF Original (9 págs.)</a>
+      </div>
+
+      <div class="metrics-grid">
+        <div class="metric-card">
+          <div class="metric-label">Estructura Temporal</div>
+          <div class="metric-value">Lista Enlazada por Hash</div>
+          <div class="metric-sub">Punteros SHA-256 en vez de punteros RAM</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Modelo de Transacciones</div>
+          <div class="metric-value">Grafo Acíclico Dirigido (DAG)</div>
+          <div class="metric-sub">Inputs &amp; Outputs firmados (UTXO)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Compactación e Integridad</div>
+          <div class="metric-value">Árbol de Merkle</div>
+          <div class="metric-sub">Poda de disco + pruebas O(log n)</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-label">Consenso Distribuido</div>
+          <div class="metric-value">Proof-of-Work + Cadena Larga</div>
+          <div class="metric-sub">1 CPU = 1 voto contra ataques Sybil</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 01 -->
+    <section class="module slide-section" id="mod-01" data-slide="1">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 01</span>
+          <span class="paper-ref">Whitepaper §1 &amp; §2</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Firmas digitales y Sistemas Distribuidos</span>
+      </div>
+
+      <h2>El Problema del Doble Gasto: Por qué las firmas digitales no bastan</h2>
+      <p class="module-lead">
+        En Internet, copiar un fichero cuesta cero. Si representamos una moneda como un mensaje firmado con clave privada, el emisor puede verificar autenticidad, pero <strong>¿cómo sabe el receptor que el emisor no firmó esa misma moneda hacia otro destinatario hace 5 minutos?</strong>
+      </p>
+
+      <div class="cs-bridge">
+        <div>
+          <div class="cs-bridge-label">Lo que ya sabes (4º Ingeniería)</div>
+          <div class="cs-bridge-text">Una firma digital (RSA/ECDSA) prueba <strong>integridad</strong> y <strong>autenticidad</strong>, pero es una propiedad local sobre un mensaje aislado.</div>
+        </div>
+        <div class="arrow">⇒</div>
+        <div>
+          <div class="cs-bridge-label">El salto de Bitcoin</div>
+          <div class="cs-bridge-text">Para evitar el <strong>doble gasto</strong> sin un banco central, necesitamos un <strong>orden total cronológico</strong> consensuado por toda la red P2P.</div>
+        </div>
+      </div>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" onclick="switchTrustTab('trad', this)">Modelo Tradicional (Basado en Confianza)</button>
+        <button class="tab-btn" onclick="switchTrustTab('btc', this)">Modelo Bitcoin (Prueba Criptográfica)</button>
+      </div>
+
+      <div id="trust-trad" class="grid-2">
+        <div class="panel">
+          <h3>🏦 Base de Datos Centralizada ("Mint")</h3>
+          <ul>
+            <li>Una entidad central mantiene un registro único de saldos y decide el orden de llegada.</li>
+            <li><strong>Problema arquitectónico:</strong> Punto único de fallo, censura y mediación de disputas.</li>
+            <li>Las transacciones son reversibles: los comercios asumen fraude inevitable y piden datos excesivos (KYC/fricción).</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>📐 Flujo de Dependencia</h3>
+          <p style="margin-bottom:0.75rem;">El destino de todo el sistema monetario depende de la empresa que opera la casa de moneda (<em>mint</em>).</p>
+          <div class="terminal-box" style="margin-top:0;">
+            <div class="terminal-body">[Emisor] ──Tx──▶ [Tercero de Confianza / Banco] ──OK──▶ [Receptor]
+                        ▲
+          (Serializa el estado global y arbitra disputas)</div>
+          </div>
+        </div>
+      </div>
+
+      <div id="trust-btc" class="grid-2" style="display:none;">
+        <div class="panel">
+          <h3>⚡ Consenso Público Sin Intermediarios</h3>
+          <ul>
+            <li>Todas las transacciones se anuncian públicamente a la red P2P.</li>
+            <li>La regla es determinista: <strong>solo cuenta la primera transacción recibida y aceptada</strong>; los intentos posteriores son rechazados.</li>
+            <li>La irreversibilidad computacional sustituye la confianza institucional.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>📐 Flujo P2P</h3>
+          <p style="margin-bottom:0.75rem;">La mayoría de la potencia de cómputo honesta certifica el orden cronológico en un libro mayor compartido.</p>
+          <div class="terminal-box" style="margin-top:0;">
+            <div class="terminal-body">[Emisor] ──Broadcast P2P──▶ [Red de Nodos (Consenso PoW)] ──▶ [Receptor]
+                                     ▲
+               (La mayoría de CPU acuerda qué Tx ocurrió primero)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 02 -->
+    <section class="module slide-section" id="mod-02" data-slide="2">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 02</span>
+          <span class="paper-ref">Whitepaper §2 &amp; §9</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Criptografía Asimétrica &amp; Grafos DAG</span>
+      </div>
+
+      <h2>Transacciones como Cadena de Firmas y Grafo DAG (Dividir y Combinar Valor)</h2>
+      <p class="module-lead">
+        Satoshi define una moneda electrónica como una <strong>cadena de firmas digitales</strong>. Cada propietario transfiere el valor firmando el hash de la transacción anterior junto con la clave pública del nuevo dueño. Además, para no enviar "monedas de un céntimo", las transacciones funcionan como nodos de un <strong>Grafo Acíclico Dirigido (DAG)</strong>.
+      </p>
+
+      <div class="cs-bridge">
+        <div>
+          <div class="cs-bridge-label">Lo que ya sabes</div>
+          <div class="cs-bridge-text">En un DAG, cada nodo apunta a predecesores sin ciclos. Una firma asimétrica se verifica con la clave pública del firmante.</div>
+        </div>
+        <div class="arrow">⇒</div>
+        <div>
+          <div class="cs-bridge-label">Cómo lo implementa Bitcoin</div>
+          <div class="cs-bridge-text">No hay "cuentas con saldo" en el protocolo base: solo <strong>salidas no gastadas (UTXOs)</strong> que se consumen enteras como <em>inputs</em> y crean nuevos <em>outputs</em>.</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>🔗 Anatomía de Transferencia de Propiedad (§2)</h3>
+          <p>Cuando Alicia paga a Bob y Bob luego paga a Carlos:</p>
+          <ol>
+            <li>Bob entrega su <code>PubKey_Bob</code> a Alicia.</li>
+            <li>Alicia calcula <code>Hash(Tx_anterior || PubKey_Bob)</code> y lo firma con <code>PrivKey_Alicia</code>.</li>
+            <li>Cualquier nodo verifica la cadena hacia atrás usando las claves públicas incluidas en cada salto.</li>
+          </ol>
+          <p style="margin-top:0.6rem; color:var(--htb-cyan); font-family:var(--font-mono); font-size:0.8rem;">
+            Nota: El whitepaper usa criptografía de clave pública (ECDSA en la práctica, mismo principio asimétrico que RSA pero con claves mucho más cortas).
+          </p>
+        </div>
+
+        <div class="panel">
+          <h3>🔀 Combinar y Dividir Valor (§9)</h3>
+          <p>Si tienes dos entradas pequeñas (p.ej., <code>0.3 BTC</code> + <code>0.4 BTC</code>) y quieres pagar <code>0.5 BTC</code>:</p>
+          <ul>
+            <li><strong>Inputs:</strong> Referencian las dos salidas previas (las consumen por completo).</li>
+            <li><strong>Outputs (normalmente máx. 2):</strong> Uno para el pago al destinatario (<code>0.5 BTC</code>) y otro que te devuelve el <strong>cambio</strong> a una nueva dirección tuya (<code>0.199 BTC</code>, dejando <code>0.001</code> implícito de comisión).</li>
+            <li><strong>Sin problema de <em>fan-out</em>:</strong> No hace falta extraer un historial aislado completo de cada moneda; basta validar los punteros en el grafo de bloques.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="terminal-box">
+        <div class="terminal-header">
+          <div class="terminal-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div>
+          <span>abstract_schema://transaction_dag.json (Representación de alto nivel)</span>
+        </div>
+        <div class="terminal-body">{
+  <span class="str">"tx_id"</span>: <span class="str">"hash(inputs + outputs)"</span>,
+  <span class="str">"inputs"</span>: [
+    { <span class="str">"prev_tx_ref"</span>: <span class="str">"tx_A#out_0"</span>, <span class="str">"valor"</span>: <span class="num">0.30</span>, <span class="str">"firma"</span>: <span class="fn">Sign</span>(PrivKey_Alicia, Hash(tx_A || PubKey_Bob)) },
+    { <span class="str">"prev_tx_ref"</span>: <span class="str">"tx_B#out_1"</span>, <span class="str">"valor"</span>: <span class="num">0.40</span>, <span class="str">"firma"</span>: <span class="fn">Sign</span>(PrivKey_Alicia, Hash(tx_B || PubKey_Bob)) }
+  ],
+  <span class="str">"outputs"</span>: [
+    { <span class="str">"destinatario"</span>: <span class="str">"PubKey_Bob"</span>,    <span class="str">"valor"</span>: <span class="num">0.50</span> },   <span class="cmt">// Pago real</span>
+    { <span class="str">"destinatario"</span>: <span class="str">"PubKey_Alicia2"</span>, <span class="str">"valor"</span>: <span class="num">0.199</span> }  <span class="cmt">// Cambio devuelto (diferencia 0.001 = fee)</span>
+  ]
+}</div>
+      </div>
+    </section>
+
+    <!-- MODULE 03 -->
+    <section class="module slide-section" id="mod-03" data-slide="3">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 03</span>
+          <span class="paper-ref">Whitepaper §3</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Listas Enlazadas &amp; Resistencia a Colisiones</span>
+      </div>
+
+      <h2>Timestamp Server: Una Lista Enlazada donde los Punteros son Hashes</h2>
+      <p class="module-lead">
+        Un servidor de sellado de tiempo (<em>Timestamp Server</em>) toma un bloque de elementos, calcula su hash y lo publica ampliamente para demostrar que esos datos existían en ese instante. Al incluir el hash del bloque anterior dentro del siguiente, formamos una <strong>lista enlazada criptográfica</strong>.
+      </p>
+
+      <div class="cs-bridge">
+        <div>
+          <div class="cs-bridge-label">Lista Enlazada Clásica (C / Java)</div>
+          <div class="cs-bridge-text"><code>nodo.next = 0x7ffe24a0</code> → Un puntero apunta a una dirección de memoria. Puedes mutar el contenido de un nodo pasado sin que el puntero cambie.</div>
+        </div>
+        <div class="arrow">⇒</div>
+        <div>
+          <div class="cs-bridge-label">Blockchain (Puntero Hash)</div>
+          <div class="cs-bridge-text"><code>bloque.prev_hash = SHA256(bloque_anterior)</code> → El puntero <strong>depende del contenido</strong>. Alterar un bit en el pasado rompe todos los enlaces posteriores.</div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 1 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div class="lab-title">🧪 LAB 01 // Detector de Manipulación en Lista Enlazada (SHA-256 Real)</div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-outline btn-sm" onclick="resetChainLab()">Restaurar Cadena Válida</button>
+          </div>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1rem;">
+          Edita las transacciones del <strong>Bloque #100</strong> o <strong>#101</strong> y observa cómo la propiedad avalancha de SHA-256 invalida automáticamente los punteros <code>prev_hash</code> de los bloques siguientes.
+        </p>
+
+        <div class="chain-grid" id="chain-lab">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 04 -->
+    <section class="module slide-section" id="mod-04" data-slide="4">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 04</span>
+          <span class="paper-ref">Whitepaper §4</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Complejidad Asintótica &amp; Preimagen Parcial</span>
+      </div>
+
+      <h2>Proof-of-Work (Hashcash): 1 CPU = 1 Voto y Asimetría Computacional</h2>
+      <p class="module-lead">
+        ¿Por qué no basta la lista enlazada del Módulo 03? Porque un atacante podría recalcular todos los hashes de la cadena en milisegundos. Para impedirlo, Bitcoin exige que cada bloque resuelva un puzle criptográfico costoso: <strong>encontrar un <code>nonce</code> cuyo hash comience con $k$ bits a cero</strong>.
+      </p>
+
+      <div class="grid-3">
+        <div class="panel">
+          <h3>⚖️ Asimetría O(2^k) vs O(1)</h3>
+          <p>Debido a que SHA-256 es impredecible (pseudoaleatorio), no existe atajo algebraico: hay que probar <code>nonce = 0, 1, 2...</code> por fuerza bruta. Sin embargo, cualquier nodo verifica la solución ejecutando <strong>un único hash</strong>.</p>
+        </div>
+        <div class="panel">
+          <h3>🛡️ Defensa contra Ataques Sybil</h3>
+          <p>Si el consenso fuese <em>"1 IP = 1 voto"</em>, un atacante crearía millones de IPs virtuales gratis. Con PoW el voto es <strong>"1 CPU = 1 voto"</strong>: falsificar un voto exige hardware y electricidad reales.</p>
+        </div>
+        <div class="panel">
+          <h3>🎚️ Ajuste de Dificultad</h3>
+          <p>Para compensar la Ley de Moore (hardware más rápido) y nodos entrando/saliendo, la red ajusta el objetivo de ceros mediante una <strong>media móvil</strong> buscando ~6 bloques por hora (1 cada 10 minutos).</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 2 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div class="lab-title">⛏️ LAB 02 // Simulador de Minado Proof-of-Work (SHA-256 en el navegador)</div>
+          <span class="paper-ref" id="miner-status">ESTADO: LISTO</span>
+        </div>
+
+        <div class="miner-controls">
+          <div>
+            <label class="field-label" for="miner-data">Datos del Bloque (prev_hash + MerkleRoot de transacciones)</label>
+            <input id="miner-data" class="cyber-input" type="text" value="prev:0000a9f2 | root:7c4e1b | Alicia->Bob:2.5BTC" />
+          </div>
+          <div>
+            <label class="field-label" for="miner-diff">Dificultad (ceros hex iniciales)</label>
+            <select id="miner-diff" class="cyber-input">
+              <option value="1">1 cero hex (4 bits = ~16 intentos)</option>
+              <option value="2">2 ceros hex (8 bits = ~256 intentos)</option>
+              <option value="3" selected>3 ceros hex (12 bits = ~4,096 intentos)</option>
+              <option value="4">4 ceros hex (16 bits = ~65,536 intentos)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" id="mine-btn" onclick="startMining()">Minar Bloque</button>
+        </div>
+
+        <div class="miner-stats">
+          <div class="stat-box">
+            <div class="k">Nonce Encontrado</div>
+            <div class="v" id="miner-nonce">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Tiempo Transcurrido</div>
+            <div class="v" id="miner-time">—</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">Hashes / seg</div>
+            <div class="v" id="miner-rate">—</div>
+          </div>
+          <div class="stat-box" style="grid-column: 1 / -1;">
+            <div class="k">SHA-256 Resultante (Debe empezar por "<span id="miner-prefix-req">000</span>...")</div>
+            <div class="v" id="miner-hash" style="font-size:0.86rem; word-break:break-all; color:var(--htb-cyan);">Pulsa "Minar Bloque" para iniciar la búsqueda de fuerza bruta...</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 05 -->
+    <section class="module slide-section" id="mod-05" data-slide="5">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 05</span>
+          <span class="paper-ref">Whitepaper §5</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Redes P2P, Gossip &amp; Árboles de Estados</span>
+      </div>
+
+      <h2>Protocolo de Red P2P y Consenso de la Cadena Más Larga</h2>
+      <p class="module-lead">
+        La red de Bitcoin no tiene topología fija ni enrutamiento complejo: es una red <em>best-effort</em> (estilo Gossip). Todos los nodos ejecutan en paralelo una máquina de estados de 6 pasos y resuelven colisiones temporales mediante la regla de la cadena con mayor trabajo acumulado.
+      </p>
+
+      <div class="steps-flow">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div>
+            <strong>Broadcast de Transacciones</strong>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Las nuevas transacciones se difunden a los vecinos P2P. No necesitan llegar al 100% de nodos, basta con alcanzar a muchos para entrar pronto en un bloque.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div>
+            <strong>Empaquetado en Bloque</strong>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Cada nodo minero recopila las transacciones pendientes válidas en un bloque candidato.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div>
+            <strong>Búsqueda de Proof-of-Work</strong>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Cada nodo compite incrementando el <code>nonce</code> hasta hallar un hash por debajo del umbral de dificultad.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div>
+            <strong>Difusión del Bloque</strong>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">El nodo ganador difunde el bloque a toda la red. Si un nodo pierde un paquete, lo detectará al recibir el bloque siguiente y pedirá el faltante.</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">5</div>
+          <div>
+            <strong>Validación Determinista</strong>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Los nodos aceptan el bloque <strong>solo si</strong> todas sus firmas son válidas, cumple el PoW y ninguna entrada fue ya gastada (sin doble gasto).</p>
+          </div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">6</div>
+          <div>
+            <strong>Voto Implícito</strong>
+            <p style="font-size:0.88rem; color:var(--text-secondary);">Los nodos expresan su aceptación empezando a minar el <strong>siguiente bloque</strong> usando el hash del bloque aceptado como <code>prev_hash</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:1.25rem;">
+        <h3>🌿 ¿Qué ocurre si dos mineros encuentran un bloque a la vez? (Fork temporal)</h3>
+        <p>
+          Debido a la latencia de red, algunos nodos reciben primero el Bloque <code>A</code> y otros el Bloque <code>B</code>. Ambos trabajan sobre el primero que recibieron, <strong>guardando la rama alternativa en memoria</strong>. En cuanto se mina el siguiente bloque (por ejemplo, sobre <code>A</code>), la rama <code>A → A2</code> pasa a ser la más larga (mayor PoW acumulado) y los nodos que estaban en <code>B</code> cambian automáticamente de rama. Las transacciones de <code>B</code> que no estuvieran en <code>A</code> vuelven al pool pendiente.
+        </p>
+      </div>
+    </section>
+
+    <!-- MODULE 06 -->
+    <section class="module slide-section" id="mod-06" data-slide="6">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 06</span>
+          <span class="paper-ref">Whitepaper §6</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Teoría de Juegos &amp; Equilibrio de Nash</span>
+      </div>
+
+      <h2>Incentivos Económicos: Emisión Descentralizada y Teoría de Juegos</h2>
+      <p class="module-lead">
+        ¿Por qué alguien gastaría CPU y electricidad reales en validar transacciones ajenas? Bitcoin alinea la seguridad criptográfica con el egoísmo racional mediante dos mecanismos de recompensa.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>🪙 1. Transacción Especial (Coinbase)</h3>
+          <p>Por convención del protocolo, la <strong>primera transacción de cada bloque</strong> crea monedas nuevas desde cero asignadas al creador del bloque:</p>
+          <ul>
+            <li>Resuelve el problema de <strong>distribución inicial</strong> sin un banco emisor (analogía a minar oro invirtiendo recursos físicos).</li>
+            <li>Fomenta la participación de nodos para sostener el poder de cómputo de la red.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3>💸 2. Comisiones (Transaction Fees)</h3>
+          <p>En cualquier transacción estándar, si el valor total de las salidas es menor que el de las entradas:</p>
+          <p style="font-family:var(--font-mono); color:var(--htb-green); margin:0.6rem 0;">
+            Fee = ∑(Inputs) − ∑(Outputs)
+          </p>
+          <p>Esa diferencia se suma al incentivo del bloque. Cuando un número predeterminado de monedas entre en circulación, el incentivo transicionará por completo a comisiones, volviendo el sistema <strong>libre de inflación</strong>.</p>
+        </div>
+      </div>
+
+      <div class="cs-bridge" style="margin-top:1.25rem; margin-bottom:0;">
+        <div>
+          <div class="cs-bridge-label">Escenario de Atacante Codicioso (&gt;50% CPU)</div>
+          <div class="cs-bridge-text">Tiene que elegir entre usar su enorme potencia para robar pagos propios recientes (atacando la red)...</div>
+        </div>
+        <div class="arrow">⇒</div>
+        <div>
+          <div class="cs-bridge-label">Racionalidad Económica (Incentivo Honesto)</div>
+          <div class="cs-bridge-text">...o minar honestamente y quedarse con más monedas nuevas que el resto del mundo junto, sin destruir el valor de su propia riqueza.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 07 -->
+    <section class="module slide-section" id="mod-07" data-slide="7">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 07</span>
+          <span class="paper-ref">Whitepaper §7</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Árboles Binarios &amp; Hashing Recursivo</span>
+      </div>
+
+      <h2>Árboles de Merkle y Recuperación de Espacio en Disco (Pruning)</h2>
+      <p class="module-lead">
+        Si cada bloque almacenara para siempre todas las transacciones históricas dentro de su hash directo, borrar transacciones antiguas rompería la cadena de hashes. La solución de ingeniería es empaquetar las transacciones en un <strong>Árbol de Merkle</strong> e incluir únicamente la <strong>raíz (Merkle Root)</strong> en la cabecera de ~80 bytes.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>🌳 Poda sin Romper el Hash del Bloque</h3>
+          <p>Una vez que una transacción ya gastada queda enterrada bajo suficientes bloques, podemos eliminar sus datos y los hashes interiores reemplazando subárboles enteros por un único hash resumen.</p>
+          <p style="margin-top:0.5rem;">El <code>Root Hash</code> en la cabecera <strong>no cambia ni un bit</strong>, por lo que el <code>prev_hash</code> de los bloques futuros sigue siendo válido.</p>
+        </div>
+        <div class="panel">
+          <h3>💾 Análisis de Almacenamiento (Cálculo del Paper)</h3>
+          <p>Una cabecera de bloque sin transacciones ocupa solo <strong>~80 bytes</strong>:</p>
+          <p style="font-family:var(--font-mono); color:var(--htb-cyan); margin:0.6rem 0;">
+            80 bytes × 6 bloques/h × 24 h × 365 días ≈ 4.2 MB / año
+          </p>
+          <p>Incluso manteniendo todas las cabeceras en memoria RAM, el crecimiento es trivial para cualquier ordenador moderno.</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 3 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div class="lab-title">🌲 LAB 03 // Simulador de Poda (Pruning) en Árbol de Merkle</div>
+          <div style="display:flex; gap:0.5rem;">
+            <button class="btn btn-primary btn-sm" id="prune-btn" onclick="toggleMerklePrune()">Podar Tx0–Tx2 (Conservar Tx3)</button>
+          </div>
+        </div>
+        <p style="color:var(--text-secondary); font-size:0.86rem; margin-bottom:0.75rem;" id="merkle-desc">
+          Estado actual: <strong>Bloque Completo</strong>. Todas las transacciones y nodos internos están almacenados en disco.
+        </p>
+
+        <div class="merkle-tree-viz">
+          <div class="merkle-level">
+            <div class="merkle-node root" id="mn-root">Block Header<br/>RootHash = H(H01 || H23)<br/><small>[80 bytes — INMUTABLE]</small></div>
+          </div>
+          <div class="merkle-level">
+            <div class="merkle-node kept" id="mn-h01">Hash01<br/><small>H(H0 || H1)</small></div>
+            <div class="merkle-node" id="mn-h23">Hash23<br/><small>H(H2 || H3)</small></div>
+          </div>
+          <div class="merkle-level">
+            <div class="merkle-node" id="mn-h0">Hash0</div>
+            <div class="merkle-node" id="mn-h1">Hash1</div>
+            <div class="merkle-node kept" id="mn-h2">Hash2</div>
+            <div class="merkle-node" id="mn-h3">Hash3</div>
+          </div>
+          <div class="merkle-level">
+            <div class="merkle-node" id="mn-tx0">Tx0 (gastada)</div>
+            <div class="merkle-node" id="mn-tx1">Tx1 (gastada)</div>
+            <div class="merkle-node" id="mn-tx2">Tx2 (gastada)</div>
+            <div class="merkle-node target" id="mn-tx3">Tx3 (UTXO activo)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 08 -->
+    <section class="module slide-section" id="mod-08" data-slide="8">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 08</span>
+          <span class="paper-ref">Whitepaper §8</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Pruebas de Inclusión Logarítmicas O(log n)</span>
+      </div>
+
+      <h2>Verificación Simplificada de Pagos (SPV) para Clientes Ligeros</h2>
+      <p class="module-lead">
+        ¿Necesita un teléfono móvil descargar toda la blockchain para comprobar que ha recibido un pago? No. Con <strong>SPV (Simplified Payment Verification)</strong> basta almacenar las cabeceras de la cadena más larga y pedir una <strong>rama de Merkle</strong> de tamaño <code>O(log₂ n)</code>.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>📱 Algoritmo de Verificación SPV</h3>
+          <ol>
+            <li>El cliente ligero consulta a varios nodos hasta asegurarse de tener la cadena de cabeceras (80 bytes c/u) con mayor PoW.</li>
+            <li>Solicita la <strong>rama de Merkle</strong> que conecta su transacción <code>Tx3</code> con el <code>Merkle Root</code> de ese bloque (en el Lab anterior: solo <code>Tx3</code> + <code>Hash2</code> + <code>Hash01</code>).</li>
+            <li>Calcula los hashes hacia arriba: si coincide con el <code>Merkle Root</code> de la cabecera y hay bloques posteriores encima, sabe que la red aceptó esa transacción.</li>
+          </ol>
+        </div>
+
+        <div class="panel">
+          <h3>⚠️ Trade-off de Seguridad</h3>
+          <ul>
+            <li><strong>Qué garantiza:</strong> Inclusión en un bloque minado por la red, sin descargar los gigabytes de transacciones ajenas.</li>
+            <li><strong>Qué NO verifica por sí mismo:</strong> Si un atacante logra dominar el &gt;50% del hashrate, podría fabricar un bloque con transacciones inválidas y engañar temporalmente a un cliente SPV (un nodo completo lo rechazaría al instante).</li>
+            <li><strong>Mitigación:</strong> Aceptar alertas de nodos completos sobre bloques inválidos para descargar el bloque completo en caso de anomalía; comercios de alto volumen deberían correr su propio nodo completo.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 09 -->
+    <section class="module slide-section" id="mod-09" data-slide="9">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 09</span>
+          <span class="paper-ref">Whitepaper §10</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Pseudonimato &amp; Análisis Forense de Grafos</span>
+      </div>
+
+      <h2>Privacidad sin Secreto de Transacciones: Pseudonimato y Fugas en el Grafo</h2>
+      <p class="module-lead">
+        El modelo bancario logra privacidad ocultando las transacciones tras el tercero de confianza. Como Bitcoin exige publicar todas las transacciones, rompe el flujo de información en otro punto: <strong>desvinculando las claves públicas de las identidades reales</strong> (como la cinta pública de una bolsa de valores).
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>🧱 Modelo Tradicional vs Modelo Bitcoin</h3>
+          <div class="terminal-box" style="margin-top:0.5rem;">
+            <div class="terminal-body"><span class="cmt">// Privacidad Bancaria (barrera al final)</span>
+[Identidades] ─▶ [Transacciones] ─▶ [Banco] ─▶ [Contraparte] <span class="str">||</span> [Público]
+
+<span class="cmt">// Privacidad Bitcoin (barrera en la identidad)</span>
+[Identidades] <span class="str">||</span> [Transacciones (PubKeys)] ─▶ [Público]</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3>🕵️ Higiene Criptográfica y Riesgo Forense</h3>
+          <ul>
+            <li><strong>Regla de oro:</strong> Usar un <strong>nuevo par de claves</strong> por cada transacción (evitar reutilizar direcciones) para impedir que se enlacen pagos de un mismo dueño.</li>
+            <li><strong>Heurística inevitable (Multi-input):</strong> Cuando una transacción combina múltiples <em>inputs</em> (§9), revela públicamente que todas esas claves pertenecían al mismo propietario (o entidad coordinada).</li>
+            <li><strong>Efecto dominó:</strong> Si una sola clave se vincula a una identidad real (p.ej., un exchange), el análisis de grafos puede desanonimizar las transacciones enlazadas.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 10 -->
+    <section class="module slide-section" id="mod-10" data-slide="10">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 10</span>
+          <span class="paper-ref">Whitepaper §11</span>
+        </div>
+        <span class="cs-bridge-pill">Prerrequisito: Caminatas Aleatorias &amp; Distribución de Poisson</span>
+      </div>
+
+      <h2>Seguridad Matemática: Ruina del Jugador y Distribución de Poisson</h2>
+      <p class="module-lead">
+        ¿Cuántos bloques debe esperar un comercio para estar seguro de que un atacante no podrá revertir su propio pago construyendo una cadena alternativa en secreto? Satoshi modela esta carrera como una <strong>Caminata Aleatoria Binomial</strong> combinada con una <strong>Distribución de Poisson</strong>.
+      </p>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h3>🎲 1. Ruina del Jugador (Gambler's Ruin)</h3>
+          <p>Sea <code>p</code> la probabilidad de que un nodo honesto halle el siguiente bloque y <code>q = 1 - p</code> la del atacante. Si el atacante va <code>z</code> bloques por detrás, la probabilidad de alcanzar alguna vez a la cadena honesta es:</p>
+          <div class="terminal-box" style="margin-top:0.6rem;">
+            <div class="terminal-body">q_z = 1          si p ≤ q  (atacante ≥ 50% CPU)
+q_z = (q / p)^z  si p > q  (caída exponencial en z)</div>
+          </div>
+          <p style="margin-top:0.6rem; font-size:0.86rem;">Nota clave: El receptor genera su nueva clave pública justo antes de recibir el pago para que el atacante no pueda pre-minar bloques en secreto con antelación.</p>
+        </div>
+
+        <div class="panel">
+          <h3>📊 2. Algoritmo de Probabilidad tras z Confirmaciones</h3>
+          <p>Mientras los honestos añaden <code>z</code> bloques, el progreso secreto <code>k</code> del atacante sigue una distribución de Poisson con media <code>λ = z · (q / p)</code>:</p>
+          <div class="terminal-box" style="margin-top:0.6rem;">
+            <div class="terminal-body"><span class="kw">función</span> <span class="fn">probabilidadExitoAtacante</span>(q, z):
+  p ← <span class="num">1.0</span> - q
+  λ ← z * (q / p)
+  acumulado ← <span class="num">1.0</span>
+  <span class="kw">para</span> k <span class="kw">desde</span> <span class="num">0</span> <span class="kw">hasta</span> z:
+    poisson_k ← <span class="fn">exp</span>(-λ) * (λ^k) / <span class="fn">factorial</span>(k)
+    prob_no_alcanza ← <span class="num">1</span> - (q / p)^(z - k)
+    acumulado ← acumulado - (poisson_k * prob_no_alcanza)
+  <span class="kw">retornar</span> acumulado</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LAB 4 -->
+      <div class="lab-box">
+        <div class="lab-header">
+          <div class="lab-title">📈 LAB 04 // Simulador Interactivo de Probabilidad P(q, z)</div>
+          <span class="paper-ref" id="prob-verdict">P &lt; 0.1% ALCANZADO</span>
+        </div>
+
+        <div class="prob-layout">
+          <div>
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Potencia del atacante (<code>q</code>)</span>
+                <strong style="color:var(--htb-amber);" id="q-val">10% (q = 0.10)</strong>
+              </div>
+              <input type="range" id="q-slider" min="0.05" max="0.45" step="0.05" value="0.10" oninput="updateProbLab()" />
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label">
+                <span>Bloques de confirmación esperados (<code>z</code>)</span>
+                <strong style="color:var(--htb-green);" id="z-val">z = 6 bloques</strong>
+              </div>
+              <input type="range" id="z-slider" min="0" max="30" step="1" value="6" oninput="updateProbLab()" />
+            </div>
+
+            <div class="miner-stats" style="margin-top:0.75rem;">
+              <div class="stat-box">
+                <div class="k">Probabilidad de Éxito del Atacante</div>
+                <div class="v" id="prob-result">0.02428%</div>
+              </div>
+              <div class="stat-box">
+                <div class="k">Umbral Paper (P &lt; 0.1%)</div>
+                <div class="v" id="z-threshold" style="color:var(--htb-cyan);">z ≥ 5 bloques</div>
+              </div>
+            </div>
+
+            <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.85rem;">
+              Observa por qué en la industria se popularizaron <strong>6 confirmaciones</strong> para pagos estándar: con un atacante del 10%, el riesgo cae por debajo del 0.03% (~2.4×10⁻⁴), y con un 30% exige ~24 bloques para bajar del 0.1%.
+            </p>
+          </div>
+
+          <div class="chart-wrap">
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.74rem; color:var(--text-muted); margin-bottom:0.35rem;">
+              <span>Decaimiento exponencial P(k) para k = 0..20</span>
+              <span style="color:var(--htb-green);">■ z seleccionado</span>
+            </div>
+            <div class="bar-chart" id="prob-chart"></div>
+            <div style="display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:0.7rem; color:var(--text-muted); margin-top:0.35rem;">
+              <span>z=0 (100%)</span>
+              <span>z=5</span>
+              <span>z=10</span>
+              <span>z=15</span>
+              <span>z=20</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 11 -->
+    <section class="module slide-section" id="mod-11" data-slide="11">
+      <div class="module-header">
+        <div class="module-tag-group">
+          <span class="module-badge">MODULE 11</span>
+          <span class="paper-ref">Whitepaper §12 // Conclusión</span>
+        </div>
+        <span class="cs-bridge-pill">Mapa Mental Completo &amp; Checkpoint</span>
+      </div>
+
+      <h2>Resumen Arquitectónico: De Estructuras de Datos a Consenso Global</h2>
+      <p class="module-lead">
+        Bitcoin no inventó el hashing, las firmas digitales ni el Proof-of-Work; su genio consistió en ensamblar piezas clásicas de la informática en un único protocolo resiliente donde nodos anónimos pueden entrar y salir libremente aceptando la cadena más larga.
+      </p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Concepto CS (4º Curso)</th>
+              <th>Componente en Bitcoin</th>
+              <th>Problema que resuelve</th>
+              <th>Complejidad / Propiedad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Firmas Asimétricas</strong></td>
+              <td>Cadena de firmas en Tx (§2)</td>
+              <td>Propiedad y autorización de gasto</td>
+              <td>Verificación O(1) con PubKey</td>
+            </tr>
+            <tr>
+              <td><strong>Grafo DAG</strong></td>
+              <td>Inputs / Outputs — UTXOs (§9)</td>
+              <td>Dividir y combinar valor sin cuentas</td>
+              <td>Sin estado global mutable de saldos</td>
+            </tr>
+            <tr>
+              <td><strong>Lista Enlazada por Hash</strong></td>
+              <td>Blockchain / Timestamp (§3)</td>
+              <td>Orden cronológico e inmutabilidad</td>
+              <td>Detección de alteración en O(1)</td>
+            </tr>
+            <tr>
+              <td><strong>Búsqueda de Preimagen Parcial</strong></td>
+              <td>Proof-of-Work / Hashcash (§4)</td>
+              <td>Evitar ataques Sybil y reescritura</td>
+              <td>Minado O(2^k), Verificación O(1)</td>
+            </tr>
+            <tr>
+              <td><strong>Gossip P2P + Árbol de Forks</strong></td>
+              <td>Regla de la cadena más larga (§5)</td>
+              <td>Consenso sin coordinador central</td>
+              <td>Tolerante a particiones y caídas</td>
+            </tr>
+            <tr>
+              <td><strong>Árbol Binario de Hashes</strong></td>
+              <td>Árbol de Merkle + Pruning (§7–8)</td>
+              <td>Poda de disco y clientes SPV</td>
+              <td>Prueba de inclusión en O(log n)</td>
+            </tr>
+            <tr>
+              <td><strong>Caminata Aleatoria + Poisson</strong></td>
+              <td>Confirmaciones de seguridad (§11)</td>
+              <td>Cuantificar finalidad probabilística</td>
+              <td>Riesgo cae exponencialmente O((q/p)^z)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- HTB-STYLE CHALLENGE CHECKPOINT -->
+      <div class="lab-box" style="margin-top:1.75rem;">
+        <div class="lab-header">
+          <div class="lab-title">🚩 CHALLENGE CHECKPOINT // Verifica tu comprensión</div>
+          <span class="paper-ref" id="quiz-score">SCORE: 0 / 4</span>
+        </div>
+
+        <div class="quiz-item" data-answer="1">
+          <strong>1. Si un atacante modifica una transacción dentro del Bloque #100 (de una cadena de 500 bloques) sin recalcular nada más, ¿qué ocurre?</strong>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, 0)">Solo se corrompe la transacción modificada; el Bloque #101 sigue siendo válido.</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 1)">Cambia el Merkle Root y el Hash del Bloque #100, rompiendo el puntero prev_hash del Bloque #101 y toda la cadena posterior.</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 2)">La firma digital del bloque la repara automáticamente mediante SPV.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-answer="2">
+          <strong>2. ¿Cómo puede un cliente móvil SPV verificar que una transacción está en un bloque sin descargar todas las transacciones del bloque?</strong>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, 0)">Preguntando a un banco central que firme un recibo.</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 1)">Ejecutando Proof-of-Work sobre la transacción aislada.</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 2)">Guardando las cabeceras de 80 bytes y solicitando la rama de Merkle (O(log n) hashes) hasta el Merkle Root.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-answer="0">
+          <strong>3. ¿Por qué el modelo de transacciones multi-input (§9) afecta a la privacidad (§10)?</strong>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, 0)">Porque gastar múltiples inputs juntos revela al grafo público que probablemente pertenecían al mismo propietario.</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 1)">Porque obliga a publicar el nombre y apellidos del remitente en la cabecera.</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 2)">Porque desactiva la verificación de firmas digitales en los nodos.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+
+        <div class="quiz-item" data-answer="1" style="margin-bottom:0;">
+          <strong>4. Según la Sección 11, ¿qué condición es necesaria para que la probabilidad de que un atacante alcance la cadena honesta caiga exponencialmente con z?</strong>
+          <div class="quiz-options">
+            <button class="quiz-opt" onclick="checkQuiz(this, 0)">Que el atacante controle exactamente el 50% de las direcciones IP.</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 1)">Que la red honesta controle estrictamente más potencia de CPU que el atacante (p &gt; q).</button>
+            <button class="quiz-opt" onclick="checkQuiz(this, 2)">Que los bloques no contengan transacciones coinbase.</button>
+          </div>
+          <div class="quiz-feedback"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Basado íntegramente en <a href="https://bitcoin.org/bitcoin.pdf" target="_blank" rel="noopener noreferrer">Bitcoin: A Peer-to-Peer Electronic Cash System</a> (Satoshi Nakamoto, 2008).
+      // Diseño inspirado en HackTheBox para estudiantes de Ingeniería Informática.
+    </p>
+  </footer>
+
+  <script>
+    /* ============================================================
+       1. PURE JS SHA-256 (FIPS 180-4) — funciona offline / file://
+       ============================================================ */
+    const SHA256_K = new Uint32Array([
+      0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+      0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+      0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+      0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+      0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+      0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+      0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+      0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+    ]);
+
+    function sha256(str) {
+      const bytes = new TextEncoder().encode(str);
+      const bitLen = bytes.length * 8;
+      const padLen = ((bytes.length + 8) >> 6) + 1;
+      const blocks = new Uint32Array(padLen * 16);
+      for (let i = 0; i < bytes.length; i++) {
+        blocks[i >> 2] |= bytes[i] << (24 - (i & 3) * 8);
+      }
+      blocks[bytes.length >> 2] |= 0x80 << (24 - (bytes.length & 3) * 8);
+      blocks[blocks.length - 2] = Math.floor(bitLen / 0x100000000);
+      blocks[blocks.length - 1] = bitLen >>> 0;
+
+      let h0 = 0x6a09e667, h1 = 0xbb67ae85, h2 = 0x3c6ef372, h3 = 0xa54ff53a;
+      let h4 = 0x510e527f, h5 = 0x9b05688c, h6 = 0x1f83d9ab, h7 = 0x5be0cd19;
+      const w = new Uint32Array(64);
+
+      for (let i = 0; i < blocks.length; i += 16) {
+        for (let j = 0; j < 16; j++) w[j] = blocks[i + j];
+        for (let j = 16; j < 64; j++) {
+          const s0 = (w[j - 15] >>> 7 | w[j - 15] << 25) ^ (w[j - 15] >>> 18 | w[j - 15] << 14) ^ (w[j - 15] >>> 3);
+          const s1 = (w[j - 2] >>> 17 | w[j - 2] << 15) ^ (w[j - 2] >>> 19 | w[j - 2] << 13) ^ (w[j - 2] >>> 10);
+          w[j] = (w[j - 16] + s0 + w[j - 7] + s1) | 0;
+        }
+        let a = h0, b = h1, c = h2, d = h3, e = h4, f = h5, g = h6, h = h7;
+        for (let j = 0; j < 64; j++) {
+          const S1 = (e >>> 6 | e << 26) ^ (e >>> 11 | e << 21) ^ (e >>> 25 | e << 7);
+          const ch = (e & f) ^ ((~e) & g);
+          const temp1 = (h + S1 + ch + SHA256_K[j] + w[j]) | 0;
+          const S0 = (a >>> 2 | a << 30) ^ (a >>> 13 | a << 19) ^ (a >>> 22 | a << 10);
+          const maj = (a & b) ^ (a & c) ^ (b & c);
+          const temp2 = (S0 + maj) | 0;
+          h = g; g = f; f = e; e = (d + temp1) | 0;
+          d = c; c = b; b = a; a = (temp1 + temp2) | 0;
+        }
+        h0 = (h0 + a) | 0; h1 = (h1 + b) | 0; h2 = (h2 + c) | 0; h3 = (h3 + d) | 0;
+        h4 = (h4 + e) | 0; h5 = (h5 + f) | 0; h6 = (h6 + g) | 0; h7 = (h7 + h) | 0;
+      }
+
+      return [h0, h1, h2, h3, h4, h5, h6, h7]
+        .map(v => (v >>> 0).toString(16).padStart(8, '0'))
+        .join('');
+    }
+
+    /* ============================================================
+       2. MODULE 01 TABS
+       ============================================================ */
+    function switchTrustTab(mode, btn) {
+      document.querySelectorAll('.tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('trust-trad').style.display = mode === 'trad' ? 'grid' : 'none';
+      document.getElementById('trust-btc').style.display = mode === 'btc' ? 'grid' : 'none';
+    }
+
+    /* ============================================================
+       3. LAB 01 — CRYPTOGRAPHIC LINKED LIST
+       ============================================================ */
+    const INITIAL_BLOCKS = [
+      { id: 100, data: 'Tx: Alicia -> Bob (1.5 BTC)' },
+      { id: 101, data: 'Tx: Bob -> Carlos (0.8 BTC)' },
+      { id: 102, data: 'Tx: Carlos -> Elena (0.4 BTC)' }
+    ];
+
+    let chainState = [];
+
+    function initChainLab() {
+      let prev = '00000000000000000000000000000000';
+      chainState = INITIAL_BLOCKS.map(b => {
+        const hash = sha256(`${b.id}|${prev}|${b.data}`);
+        const obj = { id: b.id, expectedPrev: prev, recordedPrev: prev, data: b.data, hash };
+        prev = hash;
+        return obj;
+      });
+      renderChainLab();
+    }
+
+    function resetChainLab() {
+      initChainLab();
+    }
+
+    function onBlockEdit(idx, val) {
+      chainState[idx].data = val;
+      // Recalculate hashes from edited block forward keeping recordedPrev intact to expose link break,
+      // OR keep recordedPrev fixed so tampering breaks the pointer link at idx+1!
+      for (let i = 0; i < chainState.length; i++) {
+        const blk = chainState[i];
+        blk.hash = sha256(`${blk.id}|${blk.recordedPrev}|${blk.data}`);
+        if (i + 1 < chainState.length) {
+          chainState[i + 1].expectedPrev = blk.hash;
+        }
+      }
+      renderChainLab(true);
+    }
+
+    function renderChainLab(keepFocus = false) {
+      const activeId = keepFocus && document.activeElement ? document.activeElement.id : null;
+      const selStart = keepFocus && document.activeElement ? document.activeElement.selectionStart : null;
+      const container = document.getElementById('chain-lab');
+      let brokenDownstream = false;
+
+      container.innerHTML = chainState.map((blk, i) => {
+        const pointerMismatch = blk.recordedPrev !== blk.expectedPrev;
+        const dataTampered = blk.data !== INITIAL_BLOCKS[i].data;
+        if (pointerMismatch || dataTampered) brokenDownstream = true;
+        const isInvalid = brokenDownstream;
+
+        return `
+          <div class="block-card ${isInvalid ? 'invalid' : ''}">
+            <div class="block-card-head">
+              <strong>Bloque #${blk.id}</strong>
+              <span class="status-pill ${isInvalid ? 'status-bad' : 'status-ok'}">
+                ${isInvalid ? 'ENLACE ROTO' : 'VERIFICADO'}
+              </span>
+            </div>
+
+            <span class="field-label">prev_hash (Puntero al nodo anterior)</span>
+            <div class="hash-readout">${blk.recordedPrev.slice(0, 28)}...</div>
+            ${pointerMismatch ? `<div style="color:var(--htb-red); font-size:0.7rem; margin-top:0.25rem;">⚠ No coincide con el hash actual de #${blk.id - 1}</div>` : ''}
+
+            <label class="field-label" for="blk-input-${i}">Payload (Transacciones)</label>
+            <input id="blk-input-${i}" class="cyber-input" type="text" value="${blk.data.replace(/"/g, '&quot;')}" oninput="onBlockEdit(${i}, this.value)" />
+
+            <span class="field-label">Hash resultante del Bloque #${blk.id}</span>
+            <div class="hash-readout own-hash">${blk.hash.slice(0, 28)}...</div>
+          </div>
+        `;
+      }).join('');
+
+      if (activeId) {
+        const el = document.getElementById(activeId);
+        if (el) {
+          el.focus();
+          if (selStart !== null) el.setSelectionRange(selStart, selStart);
+        }
+      }
+    }
+
+    /* ============================================================
+       4. LAB 02 — PROOF OF WORK MINER
+       ============================================================ */
+    let miningTimer = null;
+
+    function startMining() {
+      if (miningTimer) {
+        clearTimeout(miningTimer);
+        miningTimer = null;
+      }
+      const data = document.getElementById('miner-data').value;
+      const diff = parseInt(document.getElementById('miner-diff').value, 10);
+      const targetPrefix = '0'.repeat(diff);
+      document.getElementById('miner-prefix-req').textContent = targetPrefix;
+
+      const statusEl = document.getElementById('miner-status');
+      const btnEl = document.getElementById('mine-btn');
+      statusEl.textContent = 'ESTADO: MINANDO...';
+      statusEl.style.color = 'var(--htb-amber)';
+      btnEl.disabled = true;
+
+      let nonce = 0;
+      const t0 = performance.now();
+      const batchSize = 600;
+
+      function step() {
+        for (let i = 0; i < batchSize; i++) {
+          const h = sha256(`${data}|nonce:${nonce}`);
+          if (h.startsWith(targetPrefix)) {
+            const elapsed = Math.max(1, performance.now() - t0);
+            const rate = Math.round((nonce + 1) / (elapsed / 1000));
+            document.getElementById('miner-nonce').textContent = nonce.toLocaleString('es-ES');
+            document.getElementById('miner-time').textContent = `${elapsed.toFixed(0)} ms`;
+            document.getElementById('miner-rate').textContent = `${rate.toLocaleString('es-ES')} H/s`;
+            const hashEl = document.getElementById('miner-hash');
+            hashEl.innerHTML = `<span style="color:var(--htb-green); background:var(--htb-green-dim); padding:0 3px; border-radius:2px;">${h.slice(0, diff)}</span>${h.slice(diff)}`;
+            statusEl.textContent = 'ESTADO: BLOQUE MINADO ✔';
+            statusEl.style.color = 'var(--htb-green)';
+            btnEl.disabled = false;
+            miningTimer = null;
+            return;
+          }
+          nonce++;
+        }
+        const elapsed = Math.max(1, performance.now() - t0);
+        document.getElementById('miner-nonce').textContent = nonce.toLocaleString('es-ES');
+        document.getElementById('miner-time').textContent = `${elapsed.toFixed(0)} ms`;
+        document.getElementById('miner-rate').textContent = `${Math.round(nonce / (elapsed / 1000)).toLocaleString('es-ES')} H/s`;
+        miningTimer = setTimeout(step, 0);
+      }
+      step();
+    }
+
+    /* ============================================================
+       5. LAB 03 — MERKLE TREE PRUNING
+       ============================================================ */
+    let merklePruned = false;
+    function toggleMerklePrune() {
+      merklePruned = !merklePruned;
+      const prunedIds = ['mn-h0', 'mn-h1', 'mn-tx0', 'mn-tx1', 'mn-tx2'];
+      prunedIds.forEach(id => {
+        document.getElementById(id).classList.toggle('pruned', merklePruned);
+      });
+      document.getElementById('prune-btn').textContent = merklePruned
+        ? 'Restaurar Árbol Completo'
+        : 'Podar Tx0–Tx2 (Conservar Tx3)';
+      document.getElementById('merkle-desc').innerHTML = merklePruned
+        ? 'Estado actual: <strong style="color:var(--htb-green);">Árbol Podado (Compactado)</strong>. Tx0–Tx2 y sus hashes interiores fueron descartados, pero conservando <code>Hash01</code> y <code>Hash2</code> el <code>RootHash</code> sigue verificando a Tx3.'
+        : 'Estado actual: <strong>Bloque Completo</strong>. Todas las transacciones y nodos internos están almacenados en disco.';
+    }
+
+    /* ============================================================
+       6. LAB 04 — ATTACKER SUCCESS PROBABILITY (§11)
+       ============================================================ */
+    function attackerSuccessProbability(q, z) {
+      const p = 1.0 - q;
+      if (p <= q) return 1.0;
+      const lambda = z * (q / p);
+      let sum = 1.0;
+      for (let k = 0; k <= z; k++) {
+        let poisson = Math.exp(-lambda);
+        for (let i = 1; i <= k; i++) {
+          poisson *= lambda / i;
+        }
+        sum -= poisson * (1 - Math.pow(q / p, z - k));
+      }
+      return Math.max(0, Math.min(1, sum));
+    }
+
+    function updateProbLab() {
+      const q = parseFloat(document.getElementById('q-slider').value);
+      const z = parseInt(document.getElementById('z-slider').value, 10);
+
+      document.getElementById('q-val').textContent = `${Math.round(q * 100)}% (q = ${q.toFixed(2)})`;
+      document.getElementById('z-val').textContent = `z = ${z} bloque${z === 1 ? '' : 's'}`;
+
+      const prob = attackerSuccessProbability(q, z);
+      const pct = (prob * 100);
+      document.getElementById('prob-result').textContent = pct < 0.001
+        ? `${pct.toExponential(2)}%`
+        : `${pct.toFixed(4)}%`;
+
+      // Calculate threshold z where P < 0.001
+      let minZ = 0;
+      while (minZ < 500 && attackerSuccessProbability(q, minZ) >= 0.001) {
+        minZ++;
+      }
+      document.getElementById('z-threshold').textContent = `z ≥ ${minZ} bloques`;
+
+      const verdictEl = document.getElementById('prob-verdict');
+      if (prob < 0.001) {
+        verdictEl.textContent = 'P < 0.1% (SEGURO)';
+        verdictEl.style.color = 'var(--htb-green)';
+      } else if (prob < 0.05) {
+        verdictEl.textContent = 'RIESGO MODERADO';
+        verdictEl.style.color = 'var(--htb-amber)';
+      } else {
+        verdictEl.textContent = 'RIESGO ALTO';
+        verdictEl.style.color = 'var(--htb-red)';
+      }
+
+      // Render 21-bar chart (k = 0..20)
+      const chart = document.getElementById('prob-chart');
+      let barsHtml = '';
+      for (let k = 0; k <= 20; k++) {
+        const pk = attackerSuccessProbability(q, k);
+        const hPct = Math.max(2, Math.round(pk * 100));
+        const cls = k === z ? 'selected' : (pk >= 0.05 ? 'danger' : '');
+        barsHtml += `
+          <div class="bar-col ${cls}" title="z=${k}: ${(pk * 100).toFixed(3)}%">
+            <div class="bar-fill" style="height:${hPct}%"></div>
+          </div>
+        `;
+      }
+      chart.innerHTML = barsHtml;
+    }
+
+    /* ============================================================
+       7. QUIZ CHECKPOINT
+       ============================================================ */
+    let quizSolved = new Set();
+
+    function checkQuiz(btn, choiceIdx) {
+      const item = btn.closest('.quiz-item');
+      const correctIdx = parseInt(item.dataset.answer, 10);
+      const feedback = item.querySelector('.quiz-feedback');
+      const buttons = item.querySelectorAll('.quiz-opt');
+
+      buttons.forEach(b => b.classList.remove('correct', 'wrong'));
+
+      if (choiceIdx === correctIdx) {
+        btn.classList.add('correct');
+        feedback.style.display = 'block';
+        feedback.style.color = 'var(--htb-green)';
+        feedback.textContent = '[✔ FLAG VERIFICADA] Respuesta correcta.';
+        quizSolved.add(item);
+      } else {
+        btn.classList.add('wrong');
+        feedback.style.display = 'block';
+        feedback.style.color = 'var(--htb-red)';
+        feedback.textContent = '[✘ ERROR] Revisa el invariante del protocolo e inténtalo de nuevo.';
+      }
+      document.getElementById('quiz-score').textContent = `SCORE: ${quizSolved.size} / 4`;
+    }
+
+    /* ============================================================
+       8. PRESENTATION DECK NAVIGATION & SCROLL PROGRESS
+       ============================================================ */
+    const slides = Array.from(document.querySelectorAll('.slide-section'));
+    let currentSlide = 0;
+
+    function goToSlide(idx) {
+      currentSlide = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active-slide', i === currentSlide && i > 0));
+      slides[currentSlide].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      updateCounter();
+    }
+
+    function updateCounter() {
+      document.getElementById('slide-counter').textContent =
+        `${String(currentSlide).padStart(2, '0')} / ${String(slides.length - 1).padStart(2, '0')}`;
+    }
+
+    document.getElementById('prev-slide').addEventListener('click', () => goToSlide(currentSlide - 1));
+    document.getElementById('next-slide').addEventListener('click', () => goToSlide(currentSlide + 1));
+
+    document.addEventListener('keydown', (e) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+      if (e.key === 'ArrowRight') goToSlide(currentSlide + 1);
+      if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
+    });
+
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      document.getElementById('scroll-progress').style.width = `${pct}%`;
+
+      // Sync active slide indicator on scroll
+      let activeIdx = 0;
+      slides.forEach((s, i) => {
+        const rect = s.getBoundingClientRect();
+        if (rect.top <= window.innerHeight * 0.38) activeIdx = i;
+      });
+      if (activeIdx !== currentSlide) {
+        currentSlide = activeIdx;
+        updateCounter();
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach((link, idx) => link.classList.toggle('active', idx + 1 === currentSlide));
+      }
+    }, { passive: true });
+
+    // Initialize interactive labs on load
+    initChainLab();
+    updateProbLab();
+    updateCounter();
+  </script>
+</body>
+</html>
